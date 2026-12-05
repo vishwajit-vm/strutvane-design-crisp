@@ -20,4 +20,4 @@ slot. Data handling and authorization live in `@strutvane/ui` and the framework.
 
 ## Supported versions
 
-Crisp has not been released yet (`0.2.0-next.N` pre-releases). Once 1.0 ships, the supported-versions table and LTS policy will be published here and in the [docs](https://github.com/vishwajit-vm/strutvane/blob/main/docs/10-repositories-publishing-versioning.md).
+Crisp is pre-1.0 (plain 0.x releases on the core train). Once 1.0 ships, the supported-versions table and LTS policy will be published here and in the [docs](https://github.com/vishwajit-vm/strutvane/blob/main/docs/10-repositories-publishing-versioning.md).
