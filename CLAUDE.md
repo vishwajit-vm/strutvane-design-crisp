@@ -14,7 +14,7 @@ The file below is synced from strutvane-tooling and is identical in every repo. 
 
 ## Status
 
-- `0.2.0-next.1` (changesets pre mode `next`, core train decision 128), **not released**. The GitHub repo `vishwajit-vm/strutvane-design-crisp` and the tooling manifest entry are created by the coordinator.
+- `0.2.0-next.1` is live on npm (`latest`). Changesets pre mode is exited (decision #137, plain 0.x), so the next `changeset version` makes a plain `0.2.0`.
 - Built and tested against the published `@strutvane/ui@0.2.0-next.1` (the peer floor, also pinned as a devDependency; `test/package.test.ts` keeps the two equal). Plain `npm ci` works from the committed lockfile.
 
 ## Commands
