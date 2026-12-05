@@ -3,7 +3,7 @@
  * blueprint asks for. ESM only, Node 24.3+, `@strutvane/ui` and React as peers, CSS shipped as
  * files beside the JS entry, no local or git dependencies, and the catalogue manifest block.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -27,9 +27,11 @@ const ROOT = join(import.meta.dirname, '..')
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as Manifest
 
 describe('package.json', () => {
-  it('is the public, ESM-only @strutvane/design-crisp on the core train (0.2.0-next.N)', () => {
+  it('is the public, ESM-only @strutvane/design-crisp on the core train (plain 0.x)', () => {
     expect(pkg.name).toBe('@strutvane/design-crisp')
-    expect(pkg.version).toMatch(/^0\.2\.0-next\.\d+$/)
+    // Decision #137: plain 0.x versions, no more -next.N, and changesets pre mode is gone.
+    expect(pkg.version).toMatch(/^0\.\d+\.\d+$/)
+    expect(existsSync(join(ROOT, '.changeset', 'pre.json'))).toBe(false)
     expect(pkg.type).toBe('module')
     expect(pkg.license).toBe('MIT')
     expect(pkg.publishConfig).toEqual({ access: 'public', provenance: true })
@@ -40,9 +42,17 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui (the v2 Design contract) and React as peers, not dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.2.0-next.1', react: '^19.2.0' })
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.3.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
+  })
+
+  it('never depends on the framework at runtime; it is pinned for tests only, as a peer of ui', () => {
+    // A design draws what ui hands it and never imports the framework. ui needs the framework as a
+    // peer, so the tests pin the published version that ui's peer range accepts.
+    expect(pkg.dependencies['@strutvane/framework']).toBeUndefined()
+    expect(pkg.peerDependencies['@strutvane/framework']).toBeUndefined()
+    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.3\.\d+$/)
   })
 
   it('tests against the exact ui version the peer range starts at', () => {
