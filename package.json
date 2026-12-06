@@ -1,6 +1,6 @@
 {
   "name": "@strutvane/design-crisp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Crisp: the default Strutvane admin design. Clean, minimal and business-first: quiet neutrals, one accent from --brand-hue, dense readable tables, light and dark, for the @strutvane/ui Design contract.",
   "keywords": [
     "strutvane",
