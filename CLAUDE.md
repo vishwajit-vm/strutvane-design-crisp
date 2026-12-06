@@ -14,8 +14,8 @@ The file below is synced from strutvane-tooling and is identical in every repo. 
 
 ## Status
 
-- `0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) is the 0.3 core-train release; `0.2.0-next.1` was the last pre-release on npm.
-- Built and tested against the published `@strutvane/ui@0.3.0` (the peer floor, also pinned as a devDependency; `test/package.test.ts` keeps the two equal) and `@strutvane/framework@0.3.0` (devDependency only: ui's peer, never imported here). Plain `npm ci` works from the committed lockfile.
+- `0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) was the 0.3 core-train release; branch `feat/framework-0.4` prepares 0.4.0 for the 0.4 train (peer `@strutvane/ui ^0.4.0`, `strutvane.compat ^0.4.0`). `0.2.0-next.1` was the last pre-release on npm.
+- Built and tested against the published `@strutvane/ui@0.4.0` (the peer floor, also pinned as a devDependency; `test/package.test.ts` keeps the two equal) and `@strutvane/framework@0.4.0` (devDependency only: ui's peer, never imported here). Plain `npm ci` works from the committed lockfile.
 
 ## Commands
 
@@ -46,7 +46,7 @@ node ../tooling/scripts/sync.mjs --repo design-crisp   # re-sync shared configs 
 
 ## Boundaries
 
-- Peers only: `@strutvane/ui` (`^0.3.0`) and `react`. Never import the framework, auth or another design.
+- Peers only: `@strutvane/ui` (`^0.4.0`) and `react`. Never import the framework, auth or another design.
 - Slots never fetch, keep app state or read the manifest; they place what the behaviour hands them.
 - A contract gap is fixed in `@strutvane/ui` (with an RFC), not worked around with private hooks here.
 

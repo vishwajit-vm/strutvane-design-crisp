@@ -1,5 +1,16 @@
 # @strutvane/design-crisp
 
+## 0.4.0
+
+### Minor Changes
+
+- 690c888: For `@strutvane/ui` 0.4 and `@strutvane/framework` 0.4 (the 0.4 core train).
+  
+  - The `@strutvane/ui` peer dependency is now `^0.4.0`, and `strutvane.compat` is `^0.4.0`, so the 0.4 CLI accepts the package (it refuses an add-on whose range doesn't accept 0.4).
+  - No visual or API changes: Crisp looks and behaves as in 0.3.
+  
+  **Upgrading:** move `@strutvane/design-crisp`, `@strutvane/ui`, `@strutvane/framework` and `@strutvane/auth` to `^0.4.0` together, then run `npm install`. Design 0.3 with ui 0.4 fails `npm install` (the peer range doesn't match).
+
 ## 0.3.0
 
 ### Minor Changes
