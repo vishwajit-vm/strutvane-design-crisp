@@ -75,14 +75,14 @@
     "@tabler/icons-react": "3.52.0"
   },
   "peerDependencies": {
-    "@strutvane/ui": "^0.3.0",
+    "@strutvane/ui": "^0.4.0",
     "react": "^19.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
     "@changesets/cli": "3.0.3",
-    "@strutvane/framework": "0.3.0",
-    "@strutvane/ui": "0.3.0",
+    "@strutvane/framework": "0.4.0",
+    "@strutvane/ui": "0.4.0",
     "@tanstack/react-form": "1.33.5",
     "@tanstack/react-query": "5.107.1",
     "@tanstack/react-table": "9.3.1",
@@ -122,7 +122,7 @@
       "light",
       "dark"
     ],
-    "compat": "^0.3.0",
+    "compat": "^0.4.0",
     "docs": "https://github.com/vishwajit-vm/strutvane-design-crisp#readme"
   },
   "allowScripts": {

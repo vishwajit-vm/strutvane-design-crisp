@@ -42,7 +42,7 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui (the v2 Design contract) and React as peers, not dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.3.0', react: '^19.2.0' })
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.4.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
   })
@@ -52,7 +52,7 @@ describe('package.json', () => {
     // peer, so the tests pin the published version that ui's peer range accepts.
     expect(pkg.dependencies['@strutvane/framework']).toBeUndefined()
     expect(pkg.peerDependencies['@strutvane/framework']).toBeUndefined()
-    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.3\.\d+$/)
+    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.4\.\d+$/)
   })
 
   it('tests against the exact ui version the peer range starts at', () => {
