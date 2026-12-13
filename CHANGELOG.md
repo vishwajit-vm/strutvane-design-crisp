@@ -1,5 +1,16 @@
 # @strutvane/design-crisp
 
+## 0.5.0
+
+### Minor Changes
+
+- a45d0f8: Works with `@strutvane/ui` 0.5 and `@strutvane/framework` 0.5 (the 0.5 core train).
+  
+  - The `@strutvane/ui` peer dependency is now `^0.5.0`, and `strutvane.compat` is `^0.5.0`, so the 0.5 CLI accepts the package.
+  - Crisp now styles what ui 0.5 adds: the admin pages add-ons register (timeline tables with tabs, filters and a details panel; dashboards with stat, chart and table widgets on a 12-column grid that stacks on phones) and the list of a record's many-to-many links with its "add a link" picker.
+  
+  **Upgrading:** move `@strutvane/design-crisp`, `@strutvane/ui`, `@strutvane/framework` and `@strutvane/auth` to `^0.5.0` together, then run `npm install`. Design 0.4 with ui 0.5 fails `npm install` (the peer range doesn't match).
+
 ## 0.4.0
 
 ### Minor Changes

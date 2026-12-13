@@ -10,8 +10,8 @@ It implements the [`@strutvane/ui`](https://github.com/vishwajit-vm/strutvane-ui
 every brand hue, no hard-coded colours, axe with 0 violations on the reference screens, and no
 horizontal scroll at 375 px.
 
-> **Status:** `0.4.0` on the core train, for `@strutvane/ui` 0.4 and `@strutvane/framework` 0.4.
-> Plain 0.x versions (0.4.0, 0.4.1, ...); a minor bump can break before 1.0.
+> **Status:** `0.5.0` on the core train, for `@strutvane/ui` 0.5 and `@strutvane/framework` 0.5.
+> Plain 0.x versions (0.5.0, 0.5.1, ...); a minor bump can break before 1.0.
 
 ## Install
 
@@ -22,7 +22,7 @@ to an existing app:
 npm install @strutvane/design-crisp
 ```
 
-Peer dependencies: `@strutvane/ui@^0.4.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
+Peer dependencies: `@strutvane/ui@^0.5.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
 
 ## Use
 
@@ -137,8 +137,8 @@ The full visual spec (mood, palette, scales, components, do and don't) is [DESIG
 
 ## Contract notes
 
-Crisp fills the Design contract exactly. A few spike-19 details it can't express yet are listed in
-the coordinator's report and tracked for `@strutvane/ui`: design-private colour roles (Crisp maps
+Crisp fills the Design contract exactly. A few details of its original design can't be expressed
+through the contract yet and are tracked for `@strutvane/ui`: design-private colour roles (Crisp maps
 `fg-subtle`, `border-strong` and `inverse` onto existing roles), an icon-only flag on `Button`
 (Crisp replaces a glyph label like `☰` with the icon), and a dedicated palette slot.
 
@@ -159,10 +159,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 | [`@strutvane/auth`](https://github.com/vishwajit-vm/strutvane-auth) | Sign-in, tokens, 2FA, teams |
 | [`@strutvane/ui`](https://github.com/vishwajit-vm/strutvane-ui) | Admin behaviour: auto CRUD screens, sidebar, palette, shortcuts |
 | **`@strutvane/design-crisp`** | **The default look (this package)** |
-| `@strutvane/design-vivid` | Colourful, roomier dashboards |
+| [`@strutvane/design-vivid`](https://github.com/vishwajit-vm/strutvane-design-vivid) | Colourful, roomier dashboards |
 | [`create-strutvane`](https://github.com/vishwajit-vm/create-strutvane) | The installer |
 
-Hub (blueprint, decisions, roadmap): https://github.com/vishwajit-vm/strutvane
+Docs: https://strutvane-docs.vercel.app/ · Hub (blueprint, decisions, roadmap): https://github.com/vishwajit-vm/strutvane
 
 ## Licence
 

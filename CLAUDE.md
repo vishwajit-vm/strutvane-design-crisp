@@ -14,8 +14,8 @@ The file below is synced from strutvane-tooling and is identical in every repo. 
 
 ## Status
 
-- `0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) was the 0.3 core-train release; branch `feat/framework-0.4` prepares 0.4.0 for the 0.4 train (peer `@strutvane/ui ^0.4.0`, `strutvane.compat ^0.4.0`). `0.2.0-next.1` was the last pre-release on npm.
-- Built and tested against the published `@strutvane/ui@0.4.0` (the peer floor, also pinned as a devDependency; `test/package.test.ts` keeps the two equal) and `@strutvane/framework@0.4.0` (devDependency only: ui's peer, never imported here). Plain `npm ci` works from the committed lockfile.
+- `0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) was the 0.3 core-train release and 0.4.0 the 0.4 one; branch `feat/framework-0.5` prepares 0.5.0 for the 0.5 train (peer `@strutvane/ui ^0.5.0`, `strutvane.compat ^0.5.0`, styles for ui 0.5's admin-screen and many-to-many links parts in `src/styles/screens.ts`). `0.2.0-next.1` was the last pre-release on npm.
+- Pinned to `@strutvane/ui@0.5.0` (the peer floor, also a devDependency; `test/package.test.ts` keeps the two equal) and `@strutvane/framework@0.5.0` (devDependency only: ui's peer, never imported here). Until ui 0.5.0 is on npm the lockfile still locks 0.4.0 (so `npm ci` fails); the branch was tested against a `npm pack` of the ui 0.5 branch installed with `--no-save`. Once ui 0.5.0 is live: `npm install`, commit the lockfile, re-run the gate.
 
 ## Commands
 
@@ -33,7 +33,7 @@ node ../tooling/scripts/sync.mjs --repo design-crisp   # re-sync shared configs 
 - `src/icons.ts`: the curated Tabler icon map (decision 57), deep imports only.
 - `src/shell/`: Shell, Sidebar, TopBar, AuthLayout, PageHeader. `src/skins/`: Button, Icon, form controls, surfaces, overlays.
 - `src/illustrations.tsx`: original line drawings and the brand tile (CSS classes only, no colours).
-- `src/styles/`: the stylesheet string (base, shell, controls, surfaces, behaviour parts), scoped to `[data-sv-design="crisp"]`.
+- `src/styles/`: the stylesheet string (base, shell, controls, surfaces, behaviour parts, admin screens and links), scoped to `[data-sv-design="crisp"]`.
 - `src/design.ts`: `createCrisp({ icons })` and `crisp`.
 - `scripts/build-css.mjs`: writes `dist/crisp.css` (= `designStylesheet(crisp)`) and `dist/fonts.css` after tsdown.
 
@@ -46,7 +46,7 @@ node ../tooling/scripts/sync.mjs --repo design-crisp   # re-sync shared configs 
 
 ## Boundaries
 
-- Peers only: `@strutvane/ui` (`^0.4.0`) and `react`. Never import the framework, auth or another design.
+- Peers only: `@strutvane/ui` (`^0.5.0`) and `react`. Never import the framework, auth or another design.
 - Slots never fetch, keep app state or read the manifest; they place what the behaviour hands them.
 - A contract gap is fixed in `@strutvane/ui` (with an RFC), not worked around with private hooks here.
 
