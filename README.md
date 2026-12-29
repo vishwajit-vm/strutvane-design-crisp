@@ -1,5 +1,9 @@
 # Crisp: `@strutvane/design-crisp`
 
+[![npm](https://img.shields.io/npm/v/@strutvane/design-crisp)](https://www.npmjs.com/package/@strutvane/design-crisp)
+
+**npm:** [`@strutvane/design-crisp`](https://www.npmjs.com/package/@strutvane/design-crisp) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Docs:** [strutvane-docs.vercel.app](https://strutvane-docs.vercel.app/)
+
 **Clean, minimal, business-first.** Crisp is the default design of the
 [Strutvane](https://github.com/vishwajit-vm/strutvane) admin UI: quiet zinc neutrals, one
 confident accent that follows your brand hue, hairlines instead of shadows, dense readable tables,
