@@ -26,7 +26,7 @@ to an existing app:
 npm install @strutvane/design-crisp
 ```
 
-Peer dependencies: `@strutvane/ui@^0.5.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
+Peer dependencies: `@strutvane/ui@^0.5.0 || ^0.6.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
 
 ## Use
 

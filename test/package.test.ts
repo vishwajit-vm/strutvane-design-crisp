@@ -42,7 +42,7 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui (the v2 Design contract) and React as peers, not dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.5.0', react: '^19.2.0' })
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.5.0 || ^0.6.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
   })
@@ -59,7 +59,9 @@ describe('package.json', () => {
     // The peer floor must be a published ui version that this repo's own tests ran against.
     // Listing ui as a devDependency also keeps its optional peers (vitest, axe-core) out of the
     // production tree, so `npm audit --omit=dev` audits what a user really installs.
-    expect(`^${pkg.devDependencies['@strutvane/ui']}`).toBe(pkg.peerDependencies['@strutvane/ui'])
+    // The range may also accept the next train (`|| ^0.6.0`); its first part is the floor.
+    const floor = pkg.peerDependencies['@strutvane/ui']?.split(' || ')[0]
+    expect(`^${pkg.devDependencies['@strutvane/ui']}`).toBe(floor)
   })
 
   it('exports the JS entry with types first, plus the two CSS files', () => {
