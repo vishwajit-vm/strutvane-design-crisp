@@ -168,6 +168,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 
 Docs: https://strutvane-docs.vercel.app/ · Hub (blueprint, decisions, roadmap): https://github.com/vishwajit-vm/strutvane
 
+## Author
+
+Strutvane is created and maintained by **Vishwajit Mall** — [@vishwajitvm](https://github.com/vishwajitvm) · vishwajitmall50@gmail.com
+
+Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
+
 ## Licence
 
-[MIT](LICENSE) © The Strutvane Authors. Fonts: SIL OFL 1.1. Icons: Tabler Icons, MIT.
+[MIT](LICENSE) © Vishwajit Mall. Fonts: SIL OFL 1.1. Icons: Tabler Icons, MIT.
