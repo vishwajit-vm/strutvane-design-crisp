@@ -93,4 +93,12 @@ describe('package.json', () => {
   it('declares the catalogue block of a design package', () => {
     expect(pkg.strutvane).toMatchObject({ kind: 'design', id: 'crisp', displayName: 'Crisp' })
   })
+
+  it('names every framework line `node strut` may load Crisp on, 0.5 to 0.8', () => {
+    // The framework CLI refuses a package whose compat does not accept its own version
+    // (`incompatible_package`), and the hub catalogue and installer offer a design only for the
+    // framework lines it names. Crisp never imports the framework, so it names whole 0.x lines,
+    // oldest first, with no gaps, and keeps the lower bound.
+    expect(pkg.strutvane['compat']).toBe('^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0')
+  })
 })

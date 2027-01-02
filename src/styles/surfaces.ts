@@ -5,6 +5,12 @@
  * Borders, not shadows: only floating layers (dialogs, popovers, toasts) cast `--sv-shadow-pop`.
  * Status is a dot plus a word on a quiet tint; tints are only for alerts and selection.
  *
+ * A popover's bare `<div>` children are item rows (the column picker: a checkbox and its label)
+ * and get the row layout and hover. Children ui names with `data-sv-part` are skipped: since ui
+ * 0.6.1 the workspace switcher and user menu put containers straight under the popover
+ * (`workspace-list`, `user-menu-identity`, `user-menu-items`), and a flex row on those laid every
+ * workspace side by side (the fault of design-strata#31). account-menus.ts lays those parts out.
+ *
  * @module
  */
 import { R } from './base.ts'
@@ -55,8 +61,8 @@ ${R} .svc-dialog-description{color:var(--sv-fg-muted);margin-bottom:16px}
 ${R} .svc-dialog .svc-field:last-child{margin-bottom:0}
 ${R} .svc-dialog-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px}
 ${R} .svc-popover{position:absolute;z-index:30;min-width:200px;max-width:calc(100vw - 32px);max-height:min(420px,70vh);overflow-y:auto;padding:4px;background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius-lg);box-shadow:var(--sv-shadow-pop);animation:svc-pop-in 140ms cubic-bezier(0.2,0.8,0.2,1)}
-${R} .svc-popover>div{display:flex;align-items:center;gap:8px;min-height:var(--sv-control-height);padding:0 8px;border-radius:var(--sv-radius-md)}
-${R} .svc-popover>div:hover{background:var(--sv-surface-subtle)}
+${R} .svc-popover>div:not([data-sv-part]){display:flex;align-items:center;gap:8px;min-height:var(--sv-control-height);padding:0 8px;border-radius:var(--sv-radius-md)}
+${R} .svc-popover>div:not([data-sv-part]):hover{background:var(--sv-surface-subtle)}
 ${R} .svc-popover label{flex:1;cursor:pointer}
 ${R} [data-sv-part="toasts"]{position:fixed;right:16px;bottom:16px;left:16px;z-index:70;display:grid;justify-items:end;gap:8px;pointer-events:none}
 ${R} .svc-toast{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(420px,100%);padding:8px 8px 8px 12px;background:var(--sv-surface);color:var(--sv-fg);border:1px solid var(--sv-border);border-radius:var(--sv-radius-lg);box-shadow:var(--sv-shadow-pop);pointer-events:auto;animation:svc-rise-in 220ms cubic-bezier(0.2,0.8,0.2,1)}
