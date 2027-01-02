@@ -160,7 +160,8 @@ Weights: 400 body, 500 labels/buttons/values, 600 headings. Never 700+.
 | Chip | 26 px, subtle fill, hairline; the remove button inside. |
 | Cards | Surface + hairline + 9 px radius, 16 px padding. No shadow. |
 | Dialogs | Scrim + pop-in; 420 / 520 / 640 px; title, description, footer with the primary last. The 640 px size frames the command palette (input, grouped options, selected option in `accentSubtle`). |
-| Popover | Surface, hairline, pop shadow, 4 px padding; rows are 32 px. |
+| Popover | Surface, hairline, pop shadow, 4 px padding; rows are 32 px. The generic row applies only to a popover's bare `<div>` children (the column picker), never to a part ui names. |
+| Account popups | ui 0.6.1+'s workspace switcher and user menu: content-sized between 16 and 24 rem, never wider than the screen less 32 px; the workspaces are a vertical list that scrolls on its own under the search box; the user menu is the identity block (hairline below) above a column of quiet rows with the `surfaceSubtle` hover; a menu link is a row, not an underlined link. |
 | Toasts | Bottom-right (full width on phones), surface + hairline + pop shadow, a tone dot, optional Undo. |
 | Empty states | Original line drawings in token colours with one accent detail, a one-line reason and the next action. |
 
